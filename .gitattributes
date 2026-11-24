@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary
+*.syso binary
+*.jar binary
+*.zip binary
+*.tar.gz binary
+vendor/scrcpy/scrcpy-server binary

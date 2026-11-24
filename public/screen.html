@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>易镜 EasyScrcpy</title>
+  <link rel="icon" href="assets/logo.svg?v=7" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css?v=7">
+  <link rel="stylesheet" href="assets/vendor/xterm/xterm.css?v=5">
+  <link rel="stylesheet" href="assets/shell.css?v=2">
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+
+  <!-- 顶栏右侧操作区：页面初始化时由 common.js 挂载到 #topActions -->
+  <template id="topActionsTemplate">
+    <div class="top-status">
+      <span class="badge amber" id="adbBadge" title="正在检测 adb 状态">
+        <span class="dot pulse"></span>adb 检测中…
+      </span>
+      <span class="badge blue" id="deviceSummary">正在扫描设备…</span>
+    </div>
+    <span class="top-sep" aria-hidden="true"></span>
+    <div class="top-buttons">
+      <button type="button" class="ghost sm" id="wideBtn" aria-pressed="false"
+              title="使用浏览器整页宽度显示（等比放大）">⇔ 全宽</button>
+      <button type="button" class="ghost sm" id="refreshBtn"
+              title="重新扫描已连接的安卓设备">↻ 刷新设备</button>
+    </div>
+  </template>
+
+  <main class="container" id="page">
+    <div class="notice warn hidden" id="readonlyNotice">当前为只读模式，点击、滑动与按键均不可用。</div>
+    <div class="notice warn hidden" id="adbNotice"></div>
+
+    <section class="screen-grid" id="screenGrid" aria-live="polite"></section>
+
+    <section class="card card-pad empty hidden" id="screenEmpty">
+      <div class="big">📱</div>
+      <h3>未检测到安卓设备</h3>
+      <p class="muted">请通过 USB 连接安卓设备，并在设备上开启 USB 调试，然后在电脑上确认授权弹窗。</p>
+      <ol class="guide">
+        <li>在手机上进入 <b>设置 → 关于手机</b>，连续点击「版本号」7 次开启开发者选项。</li>
+        <li>进入 <b>设置 → 系统 → 开发者选项</b>，打开 <b>USB 调试</b>。</li>
+        <li>用 USB 数据线连接本机，并在手机弹窗中点击「允许」。</li>
+        <li>如仍无设备，可在服务器执行 <code>adb devices</code> 排查连接状态。</li>
+      </ol>
+    </section>
+
+    <p class="footer">易镜 EasyScrcpy v<span id="version">1.0.0</span></p>
+  </main>
+
+  <script src="assets/common.js?v=8"></script>
+  <script src="assets/screen.js?v=7"></script>
+  <script src="assets/vendor/xterm/xterm.js?v=5"></script>
+  <script src="assets/vendor/xterm/addon-fit.js?v=5"></script>
+  <script src="assets/shell-panel.js?v=4"></script>
+</body>
+</html>

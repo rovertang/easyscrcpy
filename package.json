@@ -1,0 +1,30 @@
+{
+  "name": "easy-scrcpy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "易镜 EasyScrcpy：车机 / 安卓设备投屏，H.264 + WebCodecs 浏览器直连与设备终端，附绿色包启动器",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings=ExperimentalWarning server.mjs",
+    "dev": "SCRCPY_PORT=18090 SCRCPY_TLS=0 node --no-warnings=ExperimentalWarning --watch server.mjs",
+    "package": "node scripts/build-package.mjs",
+    "test": "npm run test:http && npm run test:screen && npm run test:shell && npm run test:shell-ui",
+    "test:basepath": "node tests/base-path.e2e.mjs",
+    "test:screen": "NODE_TLS_REJECT_UNAUTHORIZED=0 node tests/screen-ws.e2e.mjs",
+    "test:shell": "node tests/shell-ws.e2e.mjs",
+    "test:shell-ui": "node tests/shell-ui.e2e.mjs",
+    "test:auth": "node tests/auth.e2e.mjs",
+    "test:http": "npm run check:sensitive && npm run test:basepath && npm run test:auth",
+    "check:sensitive": "node scripts/check-sensitive.mjs",
+    "deploy": "bash scripts/deploy-local.sh",
+    "deploy:restart": "RESTART=1 bash scripts/deploy-local.sh",
+    "deploy:dist": "WITH_DIST=1 bash scripts/deploy-local.sh"
+  },
+  "dependencies": {
+    "ws": "^8.23.0"
+  },
+  "license": "Apache-2.0"
+}
