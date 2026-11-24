@@ -110,7 +110,7 @@ launcher --version
 | `SCRCPY_TLS_DIR` | `data/tls` | 证书目录 |
 | `SCRCPY_TLS_HOSTS` | 空 | 追加到证书 SAN 的域名 / IP，逗号分隔 |
 | `SCRCPY_PUBLIC_HTTPS_URL` | 空 | 反向代理的 HTTPS 入口；留空则用局域网地址 |
-| `SCRCPY_VERSION` | `1.0.0` | banner 与页面显示的版本 |
+| `SCRCPY_VERSION` | `1.0.1` | banner 与页面显示的版本 |
 | `SCRCPY_TITLE` | `易镜` | 页面标题 |
 | `SCRCPY_PASSWORD` | 空 | 非空即启用访问口令；空 = 不鉴权 |
 | `SCRCPY_READONLY` | `0` | `1` = 只读模式（可看，不可操作） |

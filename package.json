@@ -1,6 +1,6 @@
 {
   "name": "easy-scrcpy",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "易镜 EasyScrcpy：车机 / 安卓设备投屏，H.264 + WebCodecs 浏览器直连与设备终端，附绿色包启动器",

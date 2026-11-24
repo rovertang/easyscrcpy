@@ -66,14 +66,19 @@ journalctl --user -u easy-scrcpy -n 100 --no-pager
 > Linux 用户服务默认在登录后启动；希望未登录也开机启动时执行
 > `loginctl enable-linger $USER`。
 
-重新安装服务会重写单元文件。部署相关的环境变量（当前是
-`SCRCPY_PUBLIC_HTTPS_URL`）会从执行 `--install-service` 时的 shell 环境写入单元；
-重新安装时请带着同样的变量执行，例如：
+重新安装服务会重写单元文件。部署相关的环境变量（`SCRCPY_PUBLIC_HTTPS_URL`、
+`SCRCPY_ALLOWED_HOSTS`、`SCRCPY_TLS_HOSTS`、`SCRCPY_SESSION_HOURS`、`SCRCPY_TITLE`）
+只在执行 `--install-service` 的 shell 里存在时才写入单元，不设置就不写；
+重新安装时请带着需要的变量执行，例如：
 
 ```bash
 cd ~/Dev/web/scrcpy
 SCRCPY_PUBLIC_HTTPS_URL=https://<反代域名>/scrcpy/ ./launcher --install-service
 ```
+
+> 不设置 `SCRCPY_PUBLIC_HTTPS_URL` 时，HTTP 入口的提示横幅只给出本机
+> `https://<局域网IP>:<端口>/`，不会出现任何外部域名。反代入口剥掉前缀即可，
+> 不需要为它设置这个变量。
 
 ## 2. 更新部署实例
 

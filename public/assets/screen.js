@@ -39,6 +39,10 @@
   var secureNoticeEl = null;
   var PUBLIC_HTTPS_URL = '';
   var HTTPS_PORT = 8443;
+  /* 服务端自己的挂载前缀（/api/system 的 base）。反代剥前缀时为空，
+     只有原生挂到子路径（SCRCPY_BASE_PATH）时才有值；不能用 location
+     推断，否则经反代 /scrcpy/ 打开时会把前缀带进 8090 直连地址。 */
+  var SERVER_BASE = '';
 
   var WIDE_KEY = 'screen.page.wide';
 
@@ -1557,7 +1561,9 @@
   /* WebCodecs 只在 secure context 可用；HTTP 局域网入口给出可操作的 HTTPS 提示。
      横幅只创建一次，落在 #page 内、#screenGrid 之前。 */
   function secureDirectUrl() {
-    return 'https://' + location.hostname + ':' + HTTPS_PORT + Portal.withBase('/');
+    var base = typeof SERVER_BASE === 'string' ? SERVER_BASE.replace(/\/+$/, '') : '';
+    if (base && base.charAt(0) !== '/') base = '/' + base;
+    return 'https://' + location.hostname + ':' + HTTPS_PORT + base + '/';
   }
 
   function securePublicUrl() {
@@ -1575,7 +1581,7 @@
 
     var publicUrl = securePublicUrl();
     var directUrl = secureDirectUrl();
-    var signature = (publicUrl || '') + '|' + HTTPS_PORT;
+    var signature = (publicUrl || '') + '|' + HTTPS_PORT + '|' + SERVER_BASE;
     if (secureNoticeEl && secureNoticeEl.parentNode) {
       if (secureNoticeEl.getAttribute('data-public') === signature) return;
       secureNoticeEl.parentNode.removeChild(secureNoticeEl);
@@ -1649,6 +1655,7 @@
     topbarSubtitle: 'Easy Android cockpit mirroring',
     require: ['screen.view'],
     onReady: function (state) {
+      SERVER_BASE = (state.system && typeof state.system.base === 'string') ? state.system.base : '';
       CONTROL = Portal.has('screen.control');
       gridEl = document.getElementById('screenGrid');
       emptyEl = document.getElementById('screenEmpty');
@@ -1661,7 +1668,7 @@
       if (readonlyNoticeEl && !CONTROL) readonlyNoticeEl.classList.remove('hidden');
       installSecureNotice();
       var versionEl = document.getElementById('version');
-      if (versionEl) versionEl.textContent = (state.system && state.system.version) || '1.0.0';
+      if (versionEl) versionEl.textContent = (state.system && state.system.version) || '1.0.1';
       /* 版本号以服务端 /healthz 为准（启动器会把包版本注入 SCRCPY_VERSION）。 */
       Portal.api('/healthz').then(function (info) {
         if (info && info.version && versionEl) versionEl.textContent = info.version;

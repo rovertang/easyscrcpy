@@ -28,7 +28,7 @@
 把压缩包解压到**有写权限**的目录（不要放 `Program Files`、macOS 只读位置或只读网络盘）：
 
 ```text
-easy-scrcpy-v1.0.0-<平台>/
+easy-scrcpy-v1.0.1-<平台>/
 ├─ launcher[.exe]        启动器（Windows 带图标与版本信息）
 ├─ 易镜.app/             macOS：Finder 里双击（内含图标与 Info.plist）
 ├─ runtime/node[.exe]    Node 运行时
