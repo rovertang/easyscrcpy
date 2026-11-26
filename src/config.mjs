@@ -37,8 +37,9 @@ export const config = {
 
   // 局域网 HTTPS：WebCodecs 只在 secure context 可用，纯 HTTP 的局域网 IP
   // 下浏览器不暴露 VideoDecoder。证书在 data/tls 下自动生成（自签，不设 CA）；
-  // 页面会引导访问 https://<ip>:8443/，浏览器告警页点「高级 → 继续前往」。
+  // 页面会引导访问 https://<ip>:<端口>/，浏览器告警页点「高级 → 继续前往」。
   tlsEnabled: env('SCRCPY_TLS', '1') !== '0',
+  // 仅在关闭 HTTP 时单独使用；双协议模式复用 port。
   tlsPort: num('SCRCPY_TLS_PORT', 8443),
   tlsDir: env('SCRCPY_TLS_DIR', path.join(ROOT, 'data', 'tls')),
   tlsHosts: env('SCRCPY_TLS_HOSTS', '').split(',').map((item) => item.trim()).filter(Boolean),

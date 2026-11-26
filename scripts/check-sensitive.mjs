@@ -27,6 +27,7 @@ const SKIP_EXT = new Set([
 const FORBIDDEN = [
   { label: '外网入口 / 个人主机', re: new RegExp(['ds' + 'hp', 'rover' + 'tang', 'pa' + 'teo', 'ai-' + 'git'].join('|'), 'i') },
   { label: '凭据变量', re: new RegExp(['gitea' + '_token', 'SUDO' + '_PASSWORD'].join('|')) },
+  { label: '个人目录路径', re: /\/(?:home|Users)\/(?!<|\$|\{)[a-zA-Z0-9_.-]+|[a-zA-Z]:\\(?:Users|Documents and Settings)\\(?!<|%|\$)[^\\\s"']+/i },
   { label: '私钥', re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
 ];
 const FORBIDDEN_FILE = /^(\.env(\..*)?|id_rsa.*|.*\.(key|pem|crt|p12|pfx))$/i;

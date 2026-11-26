@@ -14,7 +14,7 @@
 ## 2. 发布流程
 
 ```bash
-cd ~/Dev/easyscrcpy
+cd /path/to/easyscrcpy
 
 # 1. 免设备回归（CI 也能跑）
 npm run test:http
@@ -30,9 +30,9 @@ npm run package
 ls -lh dist/
 
 # 5. 部署到本机绿色包实例（构建 linux 包 + 同步 + 重启服务）
-npm run deploy:restart
+DEPLOY_DIR=/path/to/deployment npm run deploy:restart
 # 需要把 dist 一并归档到部署目录时：
-npm run deploy:dist
+DEPLOY_DIR=/path/to/deployment npm run deploy:dist
 ```
 
 产物：`easy-scrcpy-v<版本>-{linux-x64,win-x64,darwin-arm64,darwin-x64}.{tar.gz,zip}`
@@ -40,15 +40,12 @@ npm run deploy:dist
 
 ## 3. Git 仓库
 
-- 开发目录：`~/Dev/easyscrcpy`（git 仓库，主分支 `main`）；部署目录：`~/Dev/web/scrcpy`（绿色包布局）。
-- 远端 `origin` 是团队内网 Gitea 的 **SSH** 地址。主机名与用户名不写进仓库文件：
-  `npm run check:sensitive` 会拦截内网域名，地址见本机 `git remote -v` 或询问维护者。
-- 新克隆后确认远端与分支：
+在源码目录中确认发布目标和分支，远程地址由维护者设置。
 
-  ```bash
-  git remote add origin ssh://git@<Gitea 主机>:<SSH 端口>/<用户>/easyscrcpy.git
-  git fetch origin && git checkout main
-  ```
+```bash
+git remote -v
+git branch --show-current
+```
 
 - 提交前跑 `npm run check:sensitive`，确保没有内网域名、主机名、凭据或私钥入库。
 - 发布提交建议打 tag：

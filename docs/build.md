@@ -96,8 +96,8 @@ CHROME_BIN=/path/to/chrome node scripts/build-icons.mjs
 ## 8. 构建后部署到本机实例
 
 ```bash
-npm run deploy:restart    # 构建 linux 包 + 同步到 ~/Dev/web/scrcpy + 重启服务
-npm run deploy:dist       # 同时把 dist/ 归档到部署目录
+DEPLOY_DIR=/path/to/deployment npm run deploy:restart    # 构建 linux 包 + 同步到 /path/to/deployment + 重启服务
+DEPLOY_DIR=/path/to/deployment npm run deploy:dist       # 同时把 dist/ 归档到部署目录
 ```
 
 本机部署目录就是绿色包布局，由 `launcher` 安装的 systemd 用户服务运行；

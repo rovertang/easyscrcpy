@@ -43,10 +43,10 @@ H.264 原始数据经 WebSocket 原样转发给浏览器，由 **WebCodecs `Vide
 
 | 路径 | 角色 | 说明 |
 | --- | --- | --- |
-| `~/Dev/easyscrcpy` | **开发目录** | 改代码、跑测试、构建绿色包；git 仓库（`origin` 为团队内网 Gitea 的 SSH 地址） |
-| `~/Dev/web/scrcpy` | **部署目录** | 绿色包布局（`launcher` + `app/` + `runtime/` + `tools/` + `data/`），由 systemd 用户服务运行 |
+| `/path/to/easyscrcpy` | **开发目录** | 改代码、跑测试、构建绿色包；Git 仓库 |
+| `/path/to/deployment` | **部署目录** | 绿色包布局（`launcher` + `app/` + `runtime/` + `tools/` + `data/`），由 systemd 用户服务运行 |
 
-> 部署目录不写代码：`npm run deploy` 会构建 Linux 绿色包并同步过去，保留 `data/`、
+> 部署目录不写代码：`DEPLOY_DIR=/path/to/deployment npm run deploy` 会构建 Linux 绿色包并同步过去，保留 `data/`、
 > `dist/` 和部署说明。详见 [docs/deploy.md](docs/deploy.md)。
 
 ## 快速开始（开发）
@@ -59,7 +59,7 @@ H.264 原始数据经 WebSocket 原样转发给浏览器，由 **WebCodecs `Vide
 | Android 设备 | 开发者选项 + USB 调试 | 建议 Android 8.0+；横竖屏 11+ |
 
 ```bash
-cd ~/Dev/easyscrcpy
+cd /path/to/easyscrcpy
 npm install                                  # 仅安装 ws
 
 adb devices                                  # 状态必须是 device
@@ -69,7 +69,7 @@ SCRCPY_PORT=18090 SCRCPY_TLS=0 npm start
 ```
 
 开发时不要占用部署实例的 `8090`；`npm run dev` 默认用 `18090`。
-默认根路径 `/`，`/scrcpy` 只是 Caddy 等反代的外部前缀。
+默认根路径为 `/`。反代可剥除 `/scrcpy` 前缀，也可保留前缀并设置 `SCRCPY_BASE_PATH=/scrcpy`。
 
 ## 目录结构
 
@@ -97,7 +97,7 @@ easyscrcpy/
 │  ├─ build-package.mjs       # 绿色包构建（四平台）
 │  ├─ build-icons.mjs         # 从 logo.svg 生成图标
 │  ├─ check-sensitive.mjs     # 敏感内容扫描
-│  └─ deploy-local.sh         # 构建 linux 包并部署到 ~/Dev/web/scrcpy
+│  └─ deploy-local.sh         # 构建 linux 包并部署到 /path/to/deployment
 ├─ tests/                     # 5 个 e2e（basepath / auth 免设备）
 ├─ docs/                      # 使用、部署、架构、构建、发布文档
 ├─ .toolchain/                # 构建缓存：Node / scrcpy / Go（gitignore，约 1.4 GB）
@@ -108,7 +108,7 @@ easyscrcpy/
 部署目录的布局：
 
 ```text
-~/Dev/web/scrcpy/
+/path/to/deployment/
 ├─ launcher
 ├─ app/                       # server.mjs + src + public + vendor + ws
 ├─ runtime/node
@@ -125,8 +125,8 @@ npm run dev            # 热重载开发（18090，HTTP，根路径）
 npm run test:http      # 免设备回归：敏感扫描 + 根路径/子路径兼容 + 鉴权
 npm test               # 全量 e2e（需要设备 + Chrome）
 npm run package        # 构建四平台绿色包 → dist/
-npm run deploy         # 构建 linux 包 + 同步到部署目录（不重启）
-npm run deploy:restart # 构建 + 同步 + 重启开机服务（推荐）
+DEPLOY_DIR=/path/to/deployment npm run deploy         # 构建 linux 包 + 同步到部署目录（不重启）
+DEPLOY_DIR=/path/to/deployment npm run deploy:restart # 构建 + 同步 + 重启开机服务（推荐）
 ```
 
 - **版本号唯一来源**是 `package.json` 的 `version`：服务端 banner、页面、包名、

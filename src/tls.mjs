@@ -9,7 +9,7 @@ import path from 'node:path';
  *
  * WebCodecs（VideoDecoder）只在 secure context 可用；通过局域网 IP 的纯 HTTP
  * 访问时浏览器会直接不暴露该 API。这里生成一张自签证书（SAN 覆盖回环、主机名
- * 与全部局域网 IP），让页面可以走 https://<ip>:8443/。
+ * 与全部局域网 IP），让页面可以走 https://<ip>:<端口>/。
  *
  * 不生成 CA，也不提供 CA 下载：首次访问时浏览器会提示证书不受信任，
  * 点「高级 → 继续前往」即可。IP 变化或证书临近过期时自动重签。

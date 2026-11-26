@@ -171,7 +171,7 @@ launcher --version
 ### 3.2 启动
 
 ```bash
-cd ~/Dev/easyscrcpy        # 开发目录；部署实例在 ~/Dev/web/scrcpy
+cd /path/to/easyscrcpy        # 开发目录；部署实例在 /path/to/deployment
 npm install                # 只是安装 ws
 adb devices
 npm start                  # 默认 8090；本机部署已占用时改用 18090
@@ -183,7 +183,7 @@ npm start                  # 默认 8090；本机部署已占用时改用 18090
 # 本机调试，关掉 HTTPS（127.0.0.1 已是 secure context）
 SCRCPY_TLS=0 npm start
 
-# 对局域网开放（HTTP 直连；浏览器要求 secure context，见 4.2）
+# 对局域网开放（HTTP / HTTPS 同端口；投屏使用 HTTPS，见 4.2）
 SCRCPY_HOST=0.0.0.0 SCRCPY_TLS=1 npm start
 
 # 临时换端口，避免和已有实例冲突
@@ -191,7 +191,7 @@ SCRCPY_PORT=18090 SCRCPY_TLS=0 npm start
 ```
 
 源码模式与绿色包都默认使用**根路径 `/`**，监听 `127.0.0.1:8090`。
-`/scrcpy` 只是 Caddy 等反向代理在外部保留的前缀，剥除后转发到根路径即可。
+反代剥除 `/scrcpy` 前缀时转发到根路径；保留前缀时设置 `SCRCPY_BASE_PATH=/scrcpy`。
 本机已经用服务占用 `8090` 时，开发请换端口（上面的变体）。
 本机部署实例（绿色包布局 + 开机服务）见 [deploy.md](deploy.md)。
 
